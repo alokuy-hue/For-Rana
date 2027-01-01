@@ -254,7 +254,7 @@ footer .big{font-family:Georgia,serif;font-size:22px;color:#fff}
 <footer>
   <div class="divider">✿ ✦ ♥ 🌸 ♥ ✦ ✿</div>
   <div class="big">Harsh ♥ Rana</div>
-  <p class="small">pyar se banaya gaya, sirf tumhare liye · v7</p>
+  <p class="small">pyar se banaya gaya, sirf tumhare liye · v8</p>
 </footer>
 <button class="musicfab" id="musicFab" type="button" aria-label="Song chalao ya band karo">♪</button>
 <script>
@@ -333,6 +333,13 @@ document.getElementById('gateBtn').addEventListener('click',function(){
     if(song.paused&&song.currentTime===0)startSongNow();
   });
 });
+</script>
+<script>
+(function(){var V=8;function chk(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+if(d&&d.v>V&&!sessionStorage.getItem('rana-upd-'+d.v)){sessionStorage.setItem('rana-upd-'+d.v,'1');
+location.replace(location.pathname+'?v='+d.v);}}).catch(function(){});}
+chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});
+window.addEventListener('focus',chk);})();
 </script>
 </body>
 </html>
